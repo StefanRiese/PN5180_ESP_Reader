@@ -1,7 +1,7 @@
 Comment,Designator,Footprint,LCSC
-100nF,C1,C_0603_1608Metric,
-WS2812B,D1,LED_WS2812B_PLCC4_5.0x5.0mm_P3.2mm,
-1N4148W,D2,D_SOD-123,
+100nF,C1,C_0603_1608Metric,C14663
+WS2812B,D1,LED_WS2812B_PLCC4_5.0x5.0mm_P3.2mm,C114586
+1N4148W,D2,D_SOD-123,C81598
 MountingHole,H3,MountingHole_3.2mm_M3_DIN965_Pad,
 MountingHole,H2,MountingHole_3.2mm_M3_DIN965_Pad,
 MountingHole,H1,MountingHole_3.2mm_M3_DIN965_Pad,

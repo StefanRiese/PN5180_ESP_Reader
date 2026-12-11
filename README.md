@@ -39,11 +39,53 @@ This reader uses a PN5180 RFID reader and a Wemos D1 mini to read RFID tags like
 | MOSI | D7 | GPIO13 |
 | MISO | D6 | GPIO12 |
 | SCK  | D5 | GPIO14 |
-| VCC  | 3V3/5V (per module spec) | - |
+| 3.3V | 3V3 | - |
+| 5V   | 5V  | - |
 | GND  | GND | - |
+
+The board connects both of the PN5180 module's supply pins (3.3V and 5V).
 
 A WS2812B (NeoPixel) status LED is wired to **D8** (GPIO15) and gives feedback:
 green = success, red = failure, white = boot.
+
+# PCB
+A carrier board for the PN5180 module and the Wemos D1 mini, with the status
+LED on board. The PN5180 module plugs into the 13-pin header and sits over the
+copper-free area on the left, so the board doesn't detune its antenna.
+
+<img src="./PCB/PN5180_Wemos_PCB.png" width="50%" height="50%">
+<img src="./PCB/PN5180_Wemos_PCB_top.png" width="50%" height="50%">
+
+| Ref | Part | Notes |
+|---|---|---|
+| U1 | Wemos D1 mini | plugs into two 1x8 sockets |
+| PN5180 | 1x13 pin socket, 2.54mm | for the PN5180 module |
+| D1 | WS2812B (LCSC C114586) | status LED on D8 |
+| D2 | 1N4148W, SOD-123 (LCSC C81598) | in series with the LED's supply, see below |
+| C1 | 100nF, 0603 (LCSC C14663) | decoupling for the LED |
+| H1–H4 | M3 mounting holes | |
+
+The LED is fed from 5V through D2. That drops its supply to about 4.3V, so
+the ESP8266's 3.3V data signal reaches the LED's input threshold
+(0.7 × VDD). Powered straight from 5V, it would need at least 3.5V.
+
+Files in [`PCB/`](./PCB):
+- `PN5180_Wemos_PCB.kicad_pro` / `.kicad_sch` / `.kicad_pcb`: KiCad project
+  (saved in KiCad 6 format, opens in KiCad 6 and newer)
+- `PN5180_Wemos_PCB.pdf`: schematic
+- `PN5180_Wemos_PCB.step`: 3D model of the assembled board, e.g. for
+  designing a housing (the housing top is in [`Housing/Top.stl`](./Housing/Top.stl))
+- `jlcpcb/production_files/`: Gerbers, drill files, BOM and placement file
+  for ordering from JLCPCB. The BOM has LCSC part numbers for the SMD parts
+  (D1, D2, C1); the D1 mini, the pin sockets and the mounting holes are
+  fitted by hand.
+
+When ordering assembly, check D2's orientation in JLC's placement preview:
+the cathode band must face the LED.
+
+If you re-export the production files with the JLCPCB plugin, delete the
+`*-VScore.gbr` file it creates. The plugin exports the User.Comments layer
+under that name, and JLC would treat its contents as V-cut lines.
 
 # Setup instructions
 
